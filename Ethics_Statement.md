@@ -128,3 +128,5 @@ Signed:
 
 - Nipun Chandra — 2026-11-10
 - Shivam Sinay Kharangate — 2026-11-10
+
+**Addendum, 2 December 2026 (Final Design Report assembly).** Cursor was used to check requirement, component, and test IDs against the committed Requirements Document, D2, Technical Specification, and Test Plan; to repair notebook formatting; to draft the README readiness subsection; and to draft a Canvas assessment from the committed notebook. Requirement IDs, component names, test IDs, hours, and advisor decisions were taken from files already in the repository. No new design decision was adopted from the tool. The peer ratings in that assessment draft are for Nipun Chandra to confirm or change before upload; they are not a new technical claim.

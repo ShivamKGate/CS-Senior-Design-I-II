@@ -12,7 +12,7 @@ This README **is** the Final Design Report. Sections 2–8 summarize work alread
 
 ## Table of contents
 
-1. [Team names including the advisor, and a project abstract](#1-team-names-including-the-advisor-and-a-project-abstract)
+1. [Team names including the advisor, and a project abstract of at most 400 ASCII characters](#1-team-names-including-the-advisor-and-a-project-abstract-of-at-most-400-ascii-characters)
 2. [Project Description](#2-project-description)
 3. [User Stories and Design Diagrams](#3-user-stories-and-design-diagrams)
 4. [Project Tasks and Timeline](#4-project-tasks-and-timeline)
@@ -20,12 +20,12 @@ This README **is** the Final Design Report. Sections 2–8 summarize work alread
 6. [PPT Slideshow](#6-ppt-slideshow)
 7. [Self-Assessment Essays](#7-self-assessment-essays)
 8. [Professional Biographies](#8-professional-biographies)
-9. [Budget](#9-budget)
-10. [Appendix](#10-appendix)
+9. [Budget, meaning expenses to date or a statement that there have been none, plus the value and source of donated items](#9-budget-meaning-expenses-to-date-or-a-statement-that-there-have-been-none-plus-the-value-and-source-of-donated-items)
+10. [Appendix, with references, repository links, meeting notes, and evidence of 45 hours of effort per member](#10-appendix-with-references-repository-links-meeting-notes-and-evidence-of-45-hours-of-effort-per-member)
 
 ---
 
-## 1. Team names including the advisor, and a project abstract
+## 1. Team names including the advisor, and a project abstract of at most 400 ASCII characters
 
 | Role | Name | Email |
 |---|---|---|
@@ -80,6 +80,8 @@ Advisor Week-12 presentation guidance removed radiology from the **spoken** Fall
 
 **Conventions (unchanged from D0–D2):** solid boxes = components we specify; dashed boxes = external / iced systems; `study_id` is the only join key in schemas; forbidden keys on every JSON: patient name, MRN, DOB, street address.
 
+D2 §4.1 still uses the Week 8 story vocabulary (US-*, UC-*, NFR-PHI, and similar). The binding IDs are Requirements Document v1.0. The map from those Week 8 labels onto REQ / NFR / CON, with current MoSCoW, is [D2 §4.0](Design_Diagrams/D2_Detailed_Design.md#40-canonical-id-map-assignment-10). Component names in the matrix below are the D2 / Technical Specification names.
+
 ### 3.3 Component purposes (brief)
 
 | Component | Purpose |
@@ -106,26 +108,26 @@ Canonical matrix lives in [`Technical_Specification.md`](Technical_Specification
 
 | Req ID | Design Component (D0/D1/D2) | Test Case(s) |
 |---|---|---|
-| REQ-01 | Review package + viewer path (I14, I15); D2 §2.7 ReviewPackage | TC-001 |
-| REQ-02 | Risk scorer (I12, I13); D2 §2.6 ScoreResult | TC-002 |
-| REQ-03 | Scorer block when outcomes not model-ready; D2 `Blocked_NoOutcomes` | TC-003 |
-| REQ-04 | Radiology intake (I3, I7); D2 §2.3 RadiologyRecord | TC-004 |
-| REQ-05 | Outcomes cleaner (I5, I9); D1 ALG-01 | TC-005-1 … TC-005-4 |
-| REQ-06 | Identifier gate (I1, I2); D2 GateRecord / RedactionEntry | TC-006-1 … TC-006-3 |
-| REQ-07 | Modality assembler partial-score rule; D2 `Blocked_InsufficientModalities` | TC-007 |
-| REQ-08 | Genomics intake / gate `E_UNKNOWN_FORMAT` (D0 D-05) | TC-008 |
-| REQ-09 | Cohort case index (I6); D1 Case + ModalityLink | TC-015-1 … TC-015-4 |
+| REQ-01 | Review package (D2 §2.7; viewer path I14, I15) | TC-001 |
+| REQ-02 | Risk scorer (D2 §2.6 ScoreResult; I12, I13) | TC-002 |
+| REQ-03 | Risk scorer; D2 state `Blocked_NoOutcomes` | TC-003 |
+| REQ-04 | Radiology intake (D2 §2.3 RadiologyRecord; I3, I7) | TC-004 |
+| REQ-05 | Outcomes cleaner (D1 ALG-01; I5, I9) | TC-005-1 … TC-005-4 |
+| REQ-06 | Identifier gate (D2 §2.2 GateRecord / RedactionEntry; I1, I2) | TC-006-1 … TC-006-3 |
+| REQ-07 | Modality integrator (D2 §2.5); state `Blocked_InsufficientModalities` | TC-007 |
+| REQ-08 | Genomics intake (D2 §2.4); gate `E_UNKNOWN_FORMAT` (D0 D-05) | TC-008 |
+| REQ-09 | Cohort case index (D1 Case + ModalityLink; I6) | TC-015-1 … TC-015-4 |
 | REQ-10 | Existing pathology pipeline; `localization.model_version` | TC-016 |
-| NFR-01 | Outcomes cleaner performance (ALG-01) | TC-009 |
-| NFR-02 | Gate + SSO/ACL + log sanitizer + Git hygiene | TC-010-1 … TC-010-3 |
-| NFR-03 | Review package usability in existing viewer | TC-011 |
-| NFR-04 | Atomic `.part` then rename writers | TC-012 |
-| NFR-05 | `v1/` / `v2/` folder versioning | TC-013 |
-| CON-01 | Disclaimer on review package / score result | TC-001 |
-| CON-02 | Approved-share pipeline; gate; no PHI in Git | TC-010-* |
-| CON-03 | Research-prototype disclaimer; files stay on approved share | TC-001 |
-| CON-04 | Open-source stack; reuse Silver/Gold | TC-014 |
-| CON-05 | Compliance-first; no pathology-only demo score | TC-007 |
+| NFR-01 | Outcomes cleaner (ALG-01 performance) | TC-009 |
+| NFR-02 | Identifier gate + Authentication (D2 §2.8) + Logging (D2 §2.10) | TC-010-1 … TC-010-3 |
+| NFR-03 | Review package (existing viewer) | TC-011 |
+| NFR-04 | Cohort case index and Outcomes cleaner writers (atomic `.part` then rename) | TC-012 |
+| NFR-05 | Configuration (D2 §2.9); `v1/` / `v2/` folder versioning | TC-013 |
+| CON-01 | Review package and Risk scorer disclaimer | TC-001 |
+| CON-02 | Identifier gate; approved share; Notifications are status-read only (D2 §2.11, R-06) | TC-010-1 … TC-010-3 |
+| CON-03 | Review package disclaimer; files stay on approved share | TC-001 |
+| CON-04 | Existing pathology pipeline; open-source stack | TC-014 |
+| CON-05 | Modality integrator partial-score rule; no pathology-only demo score | TC-007 |
 
 **Orphan check (A10 reconciliation):** REQ-01…REQ-10, NFR-01…NFR-05, CON-01…CON-05 each have a design cell and a TC. TC-001…TC-016 each map back to at least one Req ID (see [`Test_Plan.md`](Test_Plan.md) § coverage table). No blank design cells.
 
@@ -181,7 +183,13 @@ Individual **Team and Self Assessment** PDFs are submitted on Canvas by each stu
 | Shivam Sinay Kharangate | [`notebooks/kharangate_notebook.md`](notebooks/kharangate_notebook.md) | Canvas PDF only |
 | Nipun Chandra | [`notebooks/chandra_notebook.md`](notebooks/chandra_notebook.md) | Canvas PDF only |
 
-Shared team reflection themes (expanded in each assessment Part B/C): Fall began overscoped; advisor + access constraints forced a narrower Must set; presentation and conference-facing narrative are a pride point; least certain design element is full multimodal pipeline architecture under one roof — resolve in Spring by thawing iced intake/integrator only when modality files actually exist on approved storage.
+Shared reflection, expanded in each Canvas assessment (Part B and Part C) and in the notebook summaries: Fall began overscoped, and advisor plus access constraints forced a narrower Must set. The presentation narrative is a point of pride. Closing summaries: [Nipun](notebooks/chandra_notebook.md#summary) · [Shivam](notebooks/kharangate_notebook.md#summary).
+
+### Readiness
+
+**Least certain design element:** the Modality integrator and Risk scorer under one roof (REQ-02, REQ-04, REQ-07, REQ-08). Those components are specified in D2 and iced. IHC, molecular Excel, and returned DICOM are not yet files the pipeline can join, so the partial-score rule has not been executed on a real case.
+
+**Plan to resolve it:** do not thaw a modality, and do not emit a score, until that modality’s file exists on approved storage and has passed the Identifier gate. Spring order is one intake at a time: Cohort case index and Outcomes cleaner first (Must; TC-015-*, TC-005-*), then Genomics intake or Radiology intake only when the file is real (TC-008, TC-004), then the Modality integrator against TC-007. A pathology-plus-outcomes number stays forbidden (CON-05). The 4 December 2026 checkpoint (M17) records inventory and cleanup counts only.
 
 ---
 
@@ -192,7 +200,7 @@ Shared team reflection themes (expanded in each assessment Part B/C): Fall began
 
 ---
 
-## 9. Budget
+## 9. Budget, meaning expenses to date or a statement that there have been none, plus the value and source of donated items
 
 **Cash expenses to date:** none ($0.00). No receipts; no team purchases for HepatoFusion Fall 2026.
 
@@ -209,7 +217,7 @@ UC course tooling (GitHub, Canvas, office productivity) is assumed available to 
 
 ---
 
-## 10. Appendix
+## 10. Appendix, with references, repository links, meeting notes, and evidence of 45 hours of effort per member
 
 ### 10.1 References (selected)
 
@@ -223,8 +231,8 @@ UC course tooling (GitHub, Canvas, office productivity) is assumed available to 
 
 ### 10.2 Repository links
 
-- Team documentation repository (this repo): root `README.md` (this report)  
-- Private CCHMC code repository: separate; not mirrored here (PHI-adjacent; CON-02)  
+- Team documentation repository (this report): https://github.com/ShivamKGate/CS-Senior-Design-I-II — tag `cs5001-final`, root `README.md`
+- Private CCHMC code repository: separate; not mirrored here (PHI-adjacent; CON-02)
 - Presentation video: https://youtu.be/goQDQ8QKe7I  
 
 ### 10.3 Meeting notes / advisor evidence
@@ -241,8 +249,8 @@ UC course tooling (GitHub, Canvas, office productivity) is assumed available to 
 
 | Member | Notebook total | Cross-check |
 |---|---|---|
-| Shivam Sinay Kharangate | See [`notebooks/kharangate_notebook.md`](notebooks/kharangate_notebook.md) **Total hours** line | Majority of document commits (Requirements, Tech Spec, Test Plan, D2, Ethics, Presentation run sheet, A10 report); clinical liaison meetings with Dr. Patel |
-| Nipun Chandra | **58 hours** — [`notebooks/chandra_notebook.md`](notebooks/chandra_notebook.md) | Constraints essay, presentation deck/video, documentation review passes, repo hygiene |
+| Shivam Sinay Kharangate | **75 hours** — [`notebooks/kharangate_notebook.md`](notebooks/kharangate_notebook.md) | Majority of document commits (Requirements, Tech Spec, Test Plan, D2, Ethics, Presentation run sheet, A10 report); clinical liaison meetings with Dr. Patel |
+| Nipun Chandra | **58 hours** — [`notebooks/chandra_notebook.md`](notebooks/chandra_notebook.md) | Eight commits through 2 Dec 2026; constraints essay; presentation deck and video; review passes on Shivam’s drafts |
 
 ### 10.5 AI-use disclosure (report)
 

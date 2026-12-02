@@ -268,7 +268,7 @@ Traces to **Requirements Document version 1.0 (30 October 2026)**. Columns are e
 | NFR-04 | `.part` + rename; crash mid-write never yields a silently truncated valid record; 10/10 trials | D2 E-13, E-15, E-19, E-31; D1 `validate_and_write_case_link` | Designed | TC-012 |
 | NFR-05 | Breaking schema change published as `v2/`; `v1/` remains readable | D1 §5 versioning; D2 §2.9 `paths.cases_root`; D1 D1-05 | Designed | TC-013 |
 | CON-01 | Decision support; Silver not ground truth; disclaimer required | D0 I14 disclaimer; D2 §2.6 ScoreResult.disclaimer; D2 §2.7 ReviewPackage.disclaimer | Designed | TC-001 |
-| CON-02 | PHI off personal devices, Git, and consumer cloud; approved compute only | D0 transport rule; D2 Identifier gate + Logging sanitizer + `approved_root`; D1 §6 hosting | In progress | TC-010-1 … TC-010-3 |
+| CON-02 | PHI off personal devices, Git, and consumer cloud; approved compute only | D0 transport rule; D2 Identifier gate + Logging sanitizer + `approved_root`; D1 §6 hosting; D2 §2.11 Notifications (status-read only, R-06; no PHI-adjacent push channel) | In progress | TC-010-1 … TC-010-3 |
 | CON-03 | Data-use agreements; research prototype; no FDA claim; no slide redistribution | D2 disclaimer fields; Review package files stay on the approved share, not Git (I14) | Designed | TC-001 |
 | CON-04 | No commercial budget; open-source stack; reuse existing Silver/Gold | D1 §4 build-versus-reuse; D1 §6 Python / pandas / openpyxl; this document §4 stack table and §4.1 | Designed | TC-014 |
 | CON-05 | Compliance-first: delay fusion rather than skip isolation or score on pathology-only | D2 R-02 / REQ-07; Week 8 ice of T15/T16 until M36; Requirements Document §7 Could / Won’t | Designed | TC-007 |

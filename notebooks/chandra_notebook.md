@@ -4,7 +4,7 @@
 **Project:** HepatoFusion
 **Teammate:** Shivam Sinay Kharangate
 **Advisor:** Dr. Kalyani Patel, Department of Pathology and Laboratory Medicine, Cincinnati Children's Hospital
-**Additional advisors:** Dr. Sanjaranjan Ranganathan, Dr. Surya Prasath, Christopher Woods
+**Additional advisors:** Dr. Sangaranjan Ranganathan, Dr. Surya Prasath, Christopher Woods
 **Course:** CS 5001, Fall 2026
 **Role on team:** Data engineering / systems; pipeline reliability; documentation and repository hygiene
 
@@ -168,7 +168,7 @@
 
 ---
 
-## Week 14 — Nov 23–Dec 1, 2026
+## Week 14 — Nov 23–Dec 2, 2026
 
 **Worked on:** Final Design Report assembly (this assignment, A10). Audit of the ten official sections against the repo: README table-of-contents reconciliation, link-checking from a fresh clone, confirming the abstract fits the 400-ASCII-character cap, and confirming every REQ/NFR ID in the Requirements Document maps to a component in D2 and the Technical Specification and to at least one TEST-ID in the Test Plan with no orphans either way. Wrote this notebook and the team/self assessment.
 
@@ -184,7 +184,7 @@
 
 **Weeks 1–14 total: 58 hours.** Breakdown: 2 + 3 + 3 + 3 + 3 + 4 + 3 + 5 + 4 + 5 + 4 + 6 + 7 + 6.
 
-This cross-checks against: 7 commits authored by me (sparse because most of my work went in as reviews against Shivam's draft commits rather than independent commits — a pattern I intend to change in Spring, see team/self assessment Part B), the constraints essay I own, the Fall presentation deck and video I built, and attendance at the biweekly team standups and the 2–3×/week advisor meetings with Dr. Patel.
+This cross-checks against eight commits I authored before the tagged final-report commit: biography on 9 Sep; repo pass on 14 Oct; Assignments 11 and 12 on 10 Nov; three presentation commits on 18 Nov; and the 2 Dec prep commit (`Assignment sometime before final week`). The `cs5001-final` commit adds this notebook and the ID reconciliation. The count is sparse because most of my work went in as reviews against Shivam's draft commits rather than independent commits — a pattern I intend to change in Spring, see team/self assessment Part B. It also cross-checks against the constraints essay I own, the Fall presentation deck and video I built, and attendance at the biweekly team standups and the advisor meetings with Dr. Patel.
 
 ## Summary
 

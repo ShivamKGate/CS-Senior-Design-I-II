@@ -536,7 +536,32 @@ Every component is covered against the four categories from class: **boundary va
 
 Every requirement (functional and non-functional) maps to one or more design elements (an entity, a schema field, an algorithm, an edge-case row, or a figure) — not a bare component name. Gaps are explained in the last column.
 
-### 4.1 Forward: requirement → design elements
+### 4.0 Canonical ID map (Assignment #10)
+
+Section 4.1 below is the Week 8 record. It uses story and essay labels (US-*, UC-*, AC-*, NFR-PHI, and similar) and Week 8 priorities. Those labels are **not** the IDs to build or test against. Requirements Document v1.0 (30 October 2026), Technical Specification v1.1, and Test Plan v1.0 renamed and re-prioritized them after the 29 October 2026 advisor review. Component names did not change.
+
+| Week 8 label in §4.1 | Canonical ID | Priority now |
+|---|---|---|
+| US-01 | REQ-01 | Should |
+| US-02, AC-01.1 | REQ-02 | Could |
+| AC-01.2, UC-01 E1 | REQ-03 | Should |
+| US-03 | REQ-04 | Could |
+| US-04, UC-02, AC-02.1, AC-02.2 | REQ-05 | Must |
+| US-05 | REQ-06 | Must |
+| AC-01.3, D2 partial-score rule | REQ-07 | Could |
+| Genomics intake (`.xlsx` only) | REQ-08 | Could |
+| Cohort membership / inventory (called out under US-03 in Week 9) | REQ-09 | Must |
+| Swappable pathology `model_version` (added 21 Oct; not a Week 8 row) | REQ-10 | Should |
+| NFR-PHI | NFR-02 and CON-02 | Must |
+| NFR-COMPUTE | CON-02 | Constraint |
+| NFR-OPEN-SOURCE | CON-04 | Constraint |
+| NFR-RESEARCH | CON-01 and CON-03 | Constraint |
+| NFR-FOLDER-VERSIONS | NFR-05 | Should |
+| NFR-AUDIT | carried on ScoreResult / config `rule_set_version`; tested with the gate and schema cases | No separate ID |
+
+The binding matrix, with test IDs, is Technical Specification §6 and README §3.5. Do not treat a "Must" in the §4.1 priority column as the current MoSCoW.
+
+### 4.1 Forward: requirement → design elements (Week 8 vocabulary)
 
 | Req ID | Short text | Priority | Design elements | How it is satisfied |
 |---|---|---|---|---|
@@ -574,7 +599,7 @@ Every requirement (functional and non-functional) maps to one or more design ele
 | Authentication (§2.8) | NFR-PHI, NFR-COMPUTE | Delegates to SSO; no in-pipeline logic beyond propagating permission errors |
 | Configuration (§2.9) | US-05 (identifier_rules), NFR-AUDIT, NFR-FOLDER-VERSIONS, OQ-01 | — |
 | Logging (§2.10) | NFR-AUDIT, NFR-PHI (sanitizer) | — |
-| Notifications (§2.11) | — (no requirement forces this) | **This is the only design element without a strict requirement behind it.** It exists because the Week 8 brief lists notifications as a glue component to treat. The team deliberately kept it at “no notifications emitted + one status-read interface” so that it is not scope creep — only a defensible scoping choice. |
+| Notifications (§2.11) | CON-02 | Status is pulled, not pushed (R-06). No email or chat channel, because a PHI-adjacent notification path is not approved. The component is the explicit non-implementation of push, not an unused feature. |
 
 ---
 
